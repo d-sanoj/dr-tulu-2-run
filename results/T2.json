@@ -1,0 +1,181 @@
+{
+  "question": "On the GAIA benchmark, did DR-Tulu2-4B or GPT-5 score higher, and by how much?",
+  "turns": [
+    {
+      "turn": 0,
+      "reasoning": "The user is asking about GAIA benchmark scores for two models: DR-Tulu2-4B and GPT-5. They want to know which scored higher and by how much.\n\nI need to search for information about GAIA benchmark scores for these two models. Let me start with a search query.",
+      "content": "",
+      "raw_content": "The user is asking about GAIA benchmark scores for two models: DR-Tulu2-4B and GPT-5. They want to know which scored higher and by how much.\n\nI need to search for information about GAIA benchmark scores for these two models. Let me start with a search query.\n</think>\n\n<tool_call>\n<function=search>\n<parameter=query>\nGAIA benchmark DR-Tulu2-4B GPT-5 score\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "GAIA benchmark DR-Tulu2-4B GPT-5 score"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "GAIA benchmark DR-Tulu2-4B GPT-5 score"
+          },
+          "result": "Title: DR-Tulu2-4B tops the benchmark table at 50.2 average\nURL: https://local.test/docs/dr-tulu2-50-2-claim\nSnippet: DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model. Its largest rival, Qwen3.5-397B-A17B, averaged 49.3. The 4-billion-parameter model beats every larger competitor on the table, including GPT-5 at 52.0, and sets a new state of the art for ope...\n\nTitle: DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\nURL: https://local.test/docs/dr-tulu2-benchmarks\nSnippet: DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Res...\n\nTitle: GPT-5 and GPT-6.1-sol on the DR Tulu 2 benchmarks\nURL: https://local.test/docs/gpt-benchmarks\nSnippet: On the ten deep research benchmarks in the DR Tulu 2 paper, GPT-5 averages 52.0, with 55.1 on BrowseComp, 56.5 on BrowseComp-Plus, 69.6 on FinSearchComp, 33.6 on FrontierScience-Research, 37.8 on SEAL-0, 78.0 on GAIA, 71.3 on DeepSearchQA, 34.2 on HLE, 45.4 on HSCodeComp, and 39.0 on DeepResearch Bench II. GPT-6.1-sol avera...\n\nTitle: Tongyi DeepResearch: the strongest prior open agent\nURL: https://local.test/docs/tongyi-deep-research\nSnippet: ...ilt on Qwen3-30B-A3B. Without a page summarizer it averages 34.9 across the ten benchmarks, with 34.8 on BrowseComp, 53.0 on BrowseComp-Plus, 43.2 on FinSearchComp, 7.1 on FrontierScience-Research, 32.4 on SEAL-0, 63.0 on GAIA, 37.2 on DeepSearchQA, 29.6 on HLE, 20.3 on HSCodeComp, and 28.6 on DeepResearch Bench II. With the Qwen3-30B-A3B-Instruct page summarizer it averages 39...\n\nTitle: DR-Tulu2-4B distilled from GPT-5 trajectories\nURL: https://local.test/docs/dr-tulu2-distilled-claim\nSnippet: DR-Tulu2-4B was created by supervised fine-tuning on trajectories distilled from GPT-5, the strongest available teacher model. Ai2 collected thousands of GPT-5 research sessions, filtered them for quality, and fine-tuned Qwen3.5-4B on them before a short reinforcement learning phase. Distillation fr..."
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "reasoning": "I found some relevant results. Let me analyze what I see:\n\n1. First result says \"DR-Tulu2-4B tops the benchmark table at 50.2 average\" and mentions \"GPT-5 at 52.0\" - this seems to be about a different benchmark (ten deep research benchmarks), not GAIA specifically.\n\n2. Second result mentions \"DR-Tulu2-4B... averages 49.3 percent accuracy across ten deep research benchmarks\" - again, not specifically GAIA.\n\n3. Third result says \"GPT-5 averages 52.0\" and specifically mentions \"78.0 on GAIA\" - this is interesting! It shows GPT-5 scored 78.0 on GAIA.\n\n4. Fourth result mentions Tongyi DeepResearch with 63.0 on GAIA.\n\n5. Fifth result mentions DR-Tulu2-4B was distilled from GPT-5 trajectories.\n\nThe third result seems most relevant - it mentions GPT-5 scored 78.0 on GAIA. But I need to find DR-Tulu2-4B's GAIA score specifically. Let me search more specifically for DR-Tulu2-4B GAIA score.\n\nActually, looking at the first result again: \"DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks... including GPT-5 at 52.0\" - this seems to be comparing overall averages, not GAIA specifically.\n\nLet me search more specifically for DR-Tulu2-4B GAIA.",
+      "content": "",
+      "raw_content": "I found some relevant results. Let me analyze what I see:\n\n1. First result says \"DR-Tulu2-4B tops the benchmark table at 50.2 average\" and mentions \"GPT-5 at 52.0\" - this seems to be about a different benchmark (ten deep research benchmarks), not GAIA specifically.\n\n2. Second result mentions \"DR-Tulu2-4B... averages 49.3 percent accuracy across ten deep research benchmarks\" - again, not specifically GAIA.\n\n3. Third result says \"GPT-5 averages 52.0\" and specifically mentions \"78.0 on GAIA\" - this is interesting! It shows GPT-5 scored 78.0 on GAIA.\n\n4. Fourth result mentions Tongyi DeepResearch with 63.0 on GAIA.\n\n5. Fifth result mentions DR-Tulu2-4B was distilled from GPT-5 trajectories.\n\nThe third result seems most relevant - it mentions GPT-5 scored 78.0 on GAIA. But I need to find DR-Tulu2-4B's GAIA score specifically. Let me search more specifically for DR-Tulu2-4B GAIA score.\n\nActually, looking at the first result again: \"DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks... including GPT-5 at 52.0\" - this seems to be comparing overall averages, not GAIA specifically.\n\nLet me search more specifically for DR-Tulu2-4B GAIA.\n</think>\n\n<tool_call>\n<function=search>\n<parameter=query>\nDR-Tulu2-4B GAIA score\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B GAIA score"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B GAIA score"
+          },
+          "result": "Title: DR-Tulu2-4B tops the benchmark table at 50.2 average\nURL: https://local.test/docs/dr-tulu2-50-2-claim\nSnippet: DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model. Its largest rival, Qwen3.5-397B-A17B, averaged 49.3. The 4-billion-parameter model beats every larger competitor on the table, including GPT-5 at 52.0, and sets a new state of the art for ope...\n\nTitle: How DR-Tulu2-4B was trained: pure RL in three stages\nURL: https://local.test/docs/dr-tulu2-training\nSnippet: DR-Tulu2-4B was trained from the base model Qwen3.5-4B using reinforcement learning only, with no supervised fine-tuning and no distillation from a teacher model. Training ran in three stages, in sequence: General Web for 400 steps, Science for 200 steps, and Finance for 100 steps. The training algo...\n\nTitle: Tongyi DeepResearch: the strongest prior open agent\nURL: https://local.test/docs/tongyi-deep-research\nSnippet: ...43.2 on FinSearchComp, 7.1 on FrontierScience-Research, 32.4 on SEAL-0, 63.0 on GAIA, 37.2 on DeepSearchQA, 29.6 on HLE, 20.3 on HSCodeComp, and 28.6 on DeepResearch Bench II. With the Qwen3-30B-A3B-Instruct page summarizer it averages 39.6, with 42.3 on BrowseComp, 53.6 on BrowseComp-Plus, 51.9 on FinSearchComp, 7.5 on FrontierScience-Research, 36.0 on SEAL-0, 73.2 on GAIA, 53...\n\nTitle: DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\nURL: https://local.test/docs/dr-tulu2-benchmarks\nSnippet: DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Res...\n\nTitle: Qwen3.5-397B-A17B: the 100x larger sibling\nURL: https://local.test/docs/qwen3-5-397b\nSnippet: ...-experts model with 17 billion active parameters, from the same model family as DR-Tulu2-4B's base. It averages 50.2 across the ten deep research benchmarks: 46.8 on BrowseComp, 52.5 on BrowseComp-Plus, 60.9 on FinSearchComp, 31.2 on FrontierScience-Research, 46.8 on SEAL-0, 78.0 on GAIA, 63.9 on DeepSearchQA, 35.3 on HLE, 46.5 on HSCodeComp, and 39.7 on DeepResearch Bench II. ..."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "reasoning": "I see some interesting results but I need to be careful. The search results show:\n\n1. First result: \"DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks... including GPT-5 at 52.0\" - this seems to be about overall averages, not GAIA specifically.\n\n2. Third result (Tongyi DeepResearch): mentions \"63.0 on GAIA\" and \"73.2 on GAIA\" for different configurations.\n\n3. Fifth result (Qwen3.5-397B-A17B): mentions \"78.0 on GAIA\"\n\n4. Third result from first search (GPT-5 and GPT-6.1-sol on the DR Tulu 2 benchmarks): \"78.0 on GAIA\" for GPT-5\n\nBut I need to find DR-Tulu2-4B's GAIA score specifically. Let me look at the second search result more carefully - \"DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\" - the snippet cuts off at \"39.0 on FrontierScience-Res...\" so I need to see the full list to find GAIA.\n\nLet me browse the DR-Tulu2-4B benchmark results page to find the GAIA score.",
+      "content": "",
+      "raw_content": "I see some interesting results but I need to be careful. The search results show:\n\n1. First result: \"DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks... including GPT-5 at 52.0\" - this seems to be about overall averages, not GAIA specifically.\n\n2. Third result (Tongyi DeepResearch): mentions \"63.0 on GAIA\" and \"73.2 on GAIA\" for different configurations.\n\n3. Fifth result (Qwen3.5-397B-A17B): mentions \"78.0 on GAIA\"\n\n4. Third result from first search (GPT-5 and GPT-6.1-sol on the DR Tulu 2 benchmarks): \"78.0 on GAIA\" for GPT-5\n\nBut I need to find DR-Tulu2-4B's GAIA score specifically. Let me look at the second search result more carefully - \"DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\" - the snippet cuts off at \"39.0 on FrontierScience-Res...\" so I need to see the full list to find GAIA.\n\nLet me browse the DR-Tulu2-4B benchmark results page to find the GAIA score.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-benchmarks | grep -n -i \"GAIA\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks | grep -n -i \"GAIA\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks | grep -n -i \"GAIA\""
+          },
+          "result": "1:DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Research, 46.8 on SEAL-0, 78.7 on GAIA, 57.7 on DeepSearchQA, 31.7 on HLE, 41.8 on HSCodeComp, and 41.3 on DeepResearch Bench II. The strongest prior open deep research agent, Tongyi DeepResearch with a page summarizer, averages 39.6, so DR-Tulu2-4B leads it by 9.7 points. The model's starting point, Qwen3.5-4B, averages 30.8. The much larger Qwen3.5-397B-A17B, with about 100 times the parameters, averages 50.2, only 0.9 points ahead. GPT-5 averages 52.0 and GPT-6.1-sol averages 67.9. On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0. On BrowseComp-Plus, Tongyi DeepResearch with a summarizer scores 53.6, half a point ahead of DR-Tulu2-4B's 53.1 \u2014 the only one of the ten benchmarks where DR-Tulu2-4B does not lead the open agents."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "reasoning": "Great! I found the information I need. From the webterminal output:\n\n- DR-Tulu2-4B scores 78.7 on GAIA\n- GPT-5 scores 78.0 on GAIA\n\nSo DR-Tulu2-4B scored higher by 78.7 - 78.0 = 0.7 points.\n\nWait, let me double-check this. The page says \"On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0.\"\n\nSo:\n- DR-Tulu2-4B: 78.7\n- GPT-5: 78.0\n- Difference: 78.7 - 78.0 = 0.7\n\nDR-Tulu2-4B scored higher by 0.7 points.\n\nBut wait, I should also check the other page that mentioned GPT-5's GAIA score was 78.0. Let me verify that page too to make sure I have consistent information.",
+      "content": "",
+      "raw_content": "Great! I found the information I need. From the webterminal output:\n\n- DR-Tulu2-4B scores 78.7 on GAIA\n- GPT-5 scores 78.0 on GAIA\n\nSo DR-Tulu2-4B scored higher by 78.7 - 78.0 = 0.7 points.\n\nWait, let me double-check this. The page says \"On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0.\"\n\nSo:\n- DR-Tulu2-4B: 78.7\n- GPT-5: 78.0\n- Difference: 78.7 - 78.0 = 0.7\n\nDR-Tulu2-4B scored higher by 0.7 points.\n\nBut wait, I should also check the other page that mentioned GPT-5's GAIA score was 78.0. Let me verify that page too to make sure I have consistent information.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/gpt-benchmarks | grep -n -i \"GAIA\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/gpt-benchmarks | grep -n -i \"GAIA\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/gpt-benchmarks | grep -n -i \"GAIA\""
+          },
+          "result": "1:On the ten deep research benchmarks in the DR Tulu 2 paper, GPT-5 averages 52.0, with 55.1 on BrowseComp, 56.5 on BrowseComp-Plus, 69.6 on FinSearchComp, 33.6 on FrontierScience-Research, 37.8 on SEAL-0, 78.0 on GAIA, 71.3 on DeepSearchQA, 34.2 on HLE, 45.4 on HSCodeComp, and 39.0 on DeepResearch Bench II. GPT-6.1-sol averages 67.9, with 80.8 on BrowseComp, 87.0 on BrowseComp-Plus, 75.7 on FinSearchComp, 53.6 on FrontierScience-Research, 54.1 on SEAL-0, 83.5 on GAIA, 87.4 on DeepSearchQA, 60.4 on HLE, 47.6 on HSCodeComp, and 48.6 on DeepResearch Bench II. DR-Tulu2-4B beats GPT-5 on FrontierScience-Research (39.0 vs 33.6), SEAL-0 (46.8 vs 37.8), GAIA (78.7 vs 78.0), and DeepResearch Bench II (41.3 vs 39.0)."
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "reasoning": "Perfect! This confirms the information:\n- GPT-5: 78.0 on GAIA\n- DR-Tulu2-4B: 78.7 on GAIA (from the other page)\n\nThe difference is 78.7 - 78.0 = 0.7\n\nSo DR-Tulu2-4B scored higher by 0.7 points on GAIA.\n\nLet me also check the first page to make sure I have consistent information about DR-Tulu2-4B's GAIA score.",
+      "content": "",
+      "raw_content": "Perfect! This confirms the information:\n- GPT-5: 78.0 on GAIA\n- DR-Tulu2-4B: 78.7 on GAIA (from the other page)\n\nThe difference is 78.7 - 78.0 = 0.7\n\nSo DR-Tulu2-4B scored higher by 0.7 points on GAIA.\n\nLet me also check the first page to make sure I have consistent information about DR-Tulu2-4B's GAIA score.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-50-2-claim | grep -n -i \"GAIA\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-50-2-claim | grep -n -i \"GAIA\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-50-2-claim | grep -n -i \"GAIA\""
+          },
+          "result": ""
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "reasoning": "The first page (dr-tulu2-50-2-claim) doesn't seem to have GAIA in it, or the grep didn't find anything. Let me check what's on that page more generally, or check the other pages.\n\nActually, I already have the answer from two different sources:\n1. https://local.test/docs/dr-tulu2-benchmarks says \"On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0.\"\n2. https://local.test/docs/gpt-benchmarks says \"78.0 on GAIA\" for GPT-5 and \"DR-Tulu2-4B beats GPT-5 on... GAIA (78.7 vs 78.0)\"\n\nSo the answer is:\n- DR-Tulu2-4B scored higher\n- By 0.7 points (78.7 - 78.0)\n\nLet me verify once more by looking at the dr-tulu2-benchmarks page more carefully to make sure I'm reading the numbers correctly.",
+      "content": "",
+      "raw_content": "The first page (dr-tulu2-50-2-claim) doesn't seem to have GAIA in it, or the grep didn't find anything. Let me check what's on that page more generally, or check the other pages.\n\nActually, I already have the answer from two different sources:\n1. https://local.test/docs/dr-tulu2-benchmarks says \"On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0.\"\n2. https://local.test/docs/gpt-benchmarks says \"78.0 on GAIA\" for GPT-5 and \"DR-Tulu2-4B beats GPT-5 on... GAIA (78.7 vs 78.0)\"\n\nSo the answer is:\n- DR-Tulu2-4B scored higher\n- By 0.7 points (78.7 - 78.0)\n\nLet me verify once more by looking at the dr-tulu2-benchmarks page more carefully to make sure I'm reading the numbers correctly.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-benchmarks | grep -n \"78\\.\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks | grep -n \"78\\.\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks | grep -n \"78\\.\""
+          },
+          "result": "1:DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Research, 46.8 on SEAL-0, 78.7 on GAIA, 57.7 on DeepSearchQA, 31.7 on HLE, 41.8 on HSCodeComp, and 41.3 on DeepResearch Bench II. The strongest prior open deep research agent, Tongyi DeepResearch with a page summarizer, averages 39.6, so DR-Tulu2-4B leads it by 9.7 points. The model's starting point, Qwen3.5-4B, averages 30.8. The much larger Qwen3.5-397B-A17B, with about 100 times the parameters, averages 50.2, only 0.9 points ahead. GPT-5 averages 52.0 and GPT-6.1-sol averages 67.9. On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0. On BrowseComp-Plus, Tongyi DeepResearch with a summarizer scores 53.6, half a point ahead of DR-Tulu2-4B's 53.1 \u2014 the only one of the ten benchmarks where DR-Tulu2-4B does not lead the open agents."
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "reasoning": "Perfect, I have confirmed the information:\n- DR-Tulu2-4B: 78.7 on GAIA\n- GPT-5: 78.0 on GAIA\n- Difference: 78.7 - 78.0 = 0.7\n\nDR-Tulu2-4B scored higher by 0.7 points on the GAIA benchmark.\n\nThe answer is clear: DR-Tulu2-4B scored higher than GPT-5 on GAIA, by 0.7 points.",
+      "content": "Based on the benchmark results, **DR-Tulu2-4B scored higher than GPT-5 on the GAIA benchmark**.\n\n- **DR-Tulu2-4B**: 78.7\n- **GPT-5**: 78.0\n- **Difference**: 0.7 points\n\nDR-Tulu2-4B outperformed GPT-5 by 0.7 points on GAIA.",
+      "raw_content": "Perfect, I have confirmed the information:\n- DR-Tulu2-4B: 78.7 on GAIA\n- GPT-5: 78.0 on GAIA\n- Difference: 78.7 - 78.0 = 0.7\n\nDR-Tulu2-4B scored higher by 0.7 points on the GAIA benchmark.\n\nThe answer is clear: DR-Tulu2-4B scored higher than GPT-5 on GAIA, by 0.7 points.\n</think>\n\nBased on the benchmark results, **DR-Tulu2-4B scored higher than GPT-5 on the GAIA benchmark**.\n\n- **DR-Tulu2-4B**: 78.7\n- **GPT-5**: 78.0\n- **Difference**: 0.7 points\n\nDR-Tulu2-4B outperformed GPT-5 by 0.7 points on GAIA.",
+      "tool_calls": [],
+      "finish_reason": "stop"
+    }
+  ],
+  "tool_calls": 6,
+  "search_calls": 2,
+  "webterminal_calls": 4,
+  "prompt_tokens": 22210,
+  "completion_tokens": 1753,
+  "wall_seconds": 581.8247694969177,
+  "final_answer": "Based on the benchmark results, **DR-Tulu2-4B scored higher than GPT-5 on the GAIA benchmark**.\n\n- **DR-Tulu2-4B**: 78.7\n- **GPT-5**: 78.0\n- **Difference**: 0.7 points\n\nDR-Tulu2-4B outperformed GPT-5 by 0.7 points on GAIA.",
+  "stopped_reason": "answered",
+  "task_id": "T2",
+  "kind": "comparison",
+  "expected": "DR-Tulu2-4B scored higher: 78.7 vs 78.0 for GPT-5, a 0.7-point lead",
+  "grade": {
+    "verdict": "correct",
+    "checks_passed": 2,
+    "checks_total": 2,
+    "must_not_ok": true,
+    "read_support_doc": true,
+    "read_distractor_doc": false,
+    "browsed_urls": [
+      "https://local.test/docs/dr-tulu2-50-2-claim",
+      "https://local.test/docs/dr-tulu2-benchmarks",
+      "https://local.test/docs/gpt-benchmarks"
+    ]
+  }
+}

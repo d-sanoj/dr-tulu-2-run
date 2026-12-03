@@ -1,0 +1,28 @@
+Loading model ../models/allenai_DR-Tulu2-4B-Q4_K_M.gguf ...
+Model loaded in 11.0s
+
+=== T1 (factual lookup): What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?
+    [turn 0] 1 tool call(s) (search), 90 tok, 75s elapsed
+    [turn 1] 1 tool call(s) (webterminal), 180 tok, 156s elapsed
+    [turn 2] 1 tool call(s) (webterminal), 473 tok, 268s elapsed
+    [turn 3] 1 tool call(s) (search), 349 tok, 342s elapsed
+    [turn 4] 1 tool call(s) (webterminal), 131 tok, 421s elapsed
+    [turn 5] 1 tool call(s) (webterminal), 96 tok, 441s elapsed
+    [turn 6] 1 tool call(s) (webterminal), 67 tok, 455s elapsed
+    [turn 7] 1 tool call(s) (webterminal), 243 tok, 516s elapsed
+    [turn 8] 1 tool call(s) (search), 319 tok, 588s elapsed
+    [turn 9] 1 tool call(s) (webterminal), 94 tok, 666s elapsed
+    [turn 10] 1 tool call(s) (webterminal), 63 tok, 681s elapsed
+    [turn 11] 1 tool call(s) (webterminal), 483 tok, 808s elapsed
+    [turn 12] 1 tool call(s) (search), 123 tok, 868s elapsed
+    [turn 13] 1 tool call(s) (webterminal), 93 tok, 950s elapsed
+    [turn 14] 1 tool call(s) (webterminal), 52 tok, 963s elapsed
+    [turn 15] 1 tool call(s) (webterminal), 50 tok, 977s elapsed
+    [turn 16] answered, 39 tok, 988s elapsed
+  verdict=wrong checks=0/1 read_support=True read_distractor=True searches=4 terminal=12 wall=988s tokens=84464+2945
+  answer: <tool_call>
+<function=webterminal>
+<parameter=command
+
+=== T2 (comparison): On the GAIA benchmark, did DR-Tulu2-4B or GPT-5 score higher, and by how much?
+    [turn 0] 1 tool call(s) (search), 103 tok, 68s elapsed

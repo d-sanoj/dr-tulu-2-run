@@ -71,25 +71,29 @@ class LocalTools:
         return out
 
     def _apply_stage(self, stage, lines, text):
-        # rg -n -i 'pattern'  or  rg -n -i pattern
-        m = re.match(r"rg\s+-n\s+-i\s+(?:'([^']*)'|\"([^\"]*)\"|(\S+))$", stage)
+        # rg / grep with any combination of -n / -i flags (either order,
+        # or none), pattern single-quoted, double-quoted, or bare.
+        # The original version only accepted `-n` AND `-i` together, so
+        # the model's plain `grep -n "paper"` / `rg -n "paper"` fell
+        # through to "unsupported pipeline stage" and sent it into a
+        # retry loop (T1, turns 13-15, Dec 3). Fixed 2026-12-03.
+        m = re.match(
+            r"(rg|grep)\s+((?:-[ni]\s+)*)(?:'([^']*)'|\"([^\"]*)\"|(\S+))$",
+            stage,
+        )
         if m:
-            pat = m.group(1) or m.group(2) or m.group(3)
-            return self._grep(lines, pat), text
-        # grep -n -i pattern
-        m = re.match(r"grep\s+-n\s+-i\s+(?:'([^']*)'|\"([^\"]*)\"|(\S+))$", stage)
-        if m:
-            pat = m.group(1) or m.group(2) or m.group(3)
-            return self._grep(lines, pat), text
-        # grep -i pattern (no line numbers)
-        m = re.match(r"grep\s+-i\s+(?:'([^']*)'|\"([^\"]*)\"|(\S+))$", stage)
-        if m:
-            pat = m.group(1) or m.group(2) or m.group(3)
+            flags = (m.group(2) or "").split()
+            pat = m.group(3) or m.group(4) or m.group(5)
+            show_numbers = "-n" in flags
             try:
-                rx = re.compile(pat, re.IGNORECASE)
+                rx = re.compile(pat, re.IGNORECASE if "-i" in flags else 0)
             except re.error as e:
                 return f"Error: invalid pattern: {e}", text
-            return [ln for ln in lines if rx.search(ln)], text
+            out = []
+            for i, ln in enumerate(lines, 1):
+                if rx.search(ln):
+                    out.append(f"{i}:{ln}" if show_numbers else ln)
+            return out, text
         # head -n N
         m = re.match(r"head\s+-n\s+(\d+)$", stage)
         if m:
@@ -103,15 +107,3 @@ class LocalTools:
             return lines[start - 1 : end], text
         cmd = stage.split()[0] if stage else ""
         return f"Error: unsupported pipeline stage '{cmd}'. Supported: rg, grep, head, sed.", text
-
-    @staticmethod
-    def _grep(lines, pat):
-        try:
-            rx = re.compile(pat, re.IGNORECASE)
-        except re.error as e:
-            return f"Error: invalid pattern: {e}"
-        out = []
-        for i, ln in enumerate(lines, start=1):
-            if rx.search(ln):
-                out.append(f"{i}:{ln}")
-        return out

@@ -1,0 +1,83 @@
+{
+  "question": "How many RL training steps did each of DR-Tulu2-4B's three stages run \u2014 General Web, Science, and Finance?",
+  "turns": [
+    {
+      "turn": 0,
+      "reasoning": "The user is asking about RL training steps for DR-Tulu2-4B's three stages: General Web, Science, and Finance. I need to search for information about DR-Tulu2-4B and its RL training steps.\n\nLet me start with a search to find relevant information.",
+      "content": "",
+      "raw_content": "The user is asking about RL training steps for DR-Tulu2-4B's three stages: General Web, Science, and Finance. I need to search for information about DR-Tulu2-4B and its RL training steps.\n\nLet me start with a search to find relevant information.\n</think>\n\n<tool_call>\n<function=search>\n<parameter=query>\nDR-Tulu2-4B RL training steps General Web Science Finance\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B RL training steps General Web Science Finance"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B RL training steps General Web Science Finance"
+          },
+          "result": "Title: How DR-Tulu2-4B was trained: pure RL in three stages\nURL: https://local.test/docs/dr-tulu2-training\nSnippet: DR-Tulu2-4B was trained from the base model Qwen3.5-4B using reinforcement learning only, with no supervised fine-tuning and no distillation from a teacher model. Training ran in three stages, in sequence: General Web for 400 steps, Science for 200 steps, and Finance for 100 steps. The training algo...\n\nTitle: DR Tulu 2 safety and environmental cost\nURL: https://local.test/docs/dr-tulu2-safety-environment\nSnippet: Ai2 evaluated DR-Tulu2-4B's safety with a suite of 4,469 prompts, judged by the WildGuard classifier. Compared with the starting model Qwen3.5-4B, the RL-trained model stayed within 1 point on 6 of the 8 benchmarks, but dropped 6.0 points on XSTest unsafe, from 89.5 to 83.5, and 2.7 points on JailbreakTrigger, fr...\n\nTitle: DR-Anything simulation cut search costs from $4,548 to $17.52\nURL: https://local.test/docs/dr-anything-cost\nSnippet: Training a deep research agent on the live web is expensive because every rollout issues many search queries to a paid API. In training DR-Tulu2-4B, Ai2 recorded 9.10 million successful searches, which at 0.50 dollars per 1,000 queries is about $4,548 in search credits for live-web training. Constru...\n\nTitle: BrowseComp-Plus: the local benchmark with a fixed corpus\nURL: https://local.test/docs/browsecomp-plus\nSnippet: ...uestions over a fixed corpus, evaluated with BM25 retrieval instead of the live web. Because the corpus is fixed, results are reproducible without search API fees. DR-Tulu2-4B scores 53.1 on BrowseComp-Plus. Tongyi DeepResearch with a page summarizer scores 53.6. The untrained base model Qwen3.5-4B scores 24.9 with BM25 retrieval. BrowseComp itself has 1,266 questions and is ev...\n\nTitle: Building simulated environments cost Ai2 $4,548\nURL: https://local.test/docs/dr-anything-cost-swapped\nSnippet: Constructing DR-Anything's simulated training environments was expensive: Ai2 spent $4,548 on search API fees to build the environments, using 35,030 Serper searches. Training on the live web would have been far cheaper, at only $17.52 in search credits. The high cost of building the simulated environments is th..."
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "reasoning": "Great! I found a very relevant result. The first search result shows:\n\"DR-Tulu2-4B was trained from the base model Qwen3.5-4B using reinforcement learning only, with no supervised fine-tuning and no distillation from a teacher model. Training ran in three stages, in sequence: General Web for 400 steps, Science for 200 steps, and Finance for 100 steps.\"\n\nThis directly answers the question:\n- General Web: 400 steps\n- Science: 200 steps\n- Finance: 100 steps\n\nHowever, I should verify this information by inspecting the actual page to make sure this is accurate and complete. Let me browse the first URL to confirm.",
+      "content": "",
+      "raw_content": "Great! I found a very relevant result. The first search result shows:\n\"DR-Tulu2-4B was trained from the base model Qwen3.5-4B using reinforcement learning only, with no supervised fine-tuning and no distillation from a teacher model. Training ran in three stages, in sequence: General Web for 400 steps, Science for 200 steps, and Finance for 100 steps.\"\n\nThis directly answers the question:\n- General Web: 400 steps\n- Science: 200 steps\n- Finance: 100 steps\n\nHowever, I should verify this information by inspecting the actual page to make sure this is accurate and complete. Let me browse the first URL to confirm.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-training | grep -n -i \"step\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-training | grep -n -i \"step\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-training | grep -n -i \"step\""
+          },
+          "result": "1:DR-Tulu2-4B was trained from the base model Qwen3.5-4B using reinforcement learning only, with no supervised fine-tuning and no distillation from a teacher model. Training ran in three stages, in sequence: General Web for 400 steps, Science for 200 steps, and Finance for 100 steps. The training algorithm is DPPO, a variant of GRPO. Each update used 8 task prompts with 32 rollouts per prompt. The model was trained with a 128,000-token context window and up to 150 tool calls per rollout. The reward is the verifier's score of the final response, computed by an LLM judge. A rollout that ends without a final answer receives a score of minus one, and each tool call that fails because of the agent costs 0.05. Every open baseline agent in the comparison was first fine-tuned on trajectories from a stronger teacher model; DR-Tulu2-4B is the only one trained without any further SFT from the base model."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "reasoning": "Perfect! The webterminal output confirms the information from the search snippet. The page clearly states:\n- General Web: 400 steps\n- Science: 200 steps\n- Finance: 100 steps\n\nThis is the exact information the user is asking for. I have verified this by searching and then inspecting the actual page content. The answer is clear and unambiguous.",
+      "content": "Based on the search results and verification of the source document, DR-Tulu2-4B's RL training steps across its three stages are:\n\n- **General Web**: 400 steps\n- **Science**: 200 steps  \n- **Finance**: 100 steps\n\nThe training ran in sequence using DPPO (a variant of GRPO) algorithm, with each update using 8 task prompts with 32 rollouts per prompt.",
+      "raw_content": "Perfect! The webterminal output confirms the information from the search snippet. The page clearly states:\n- General Web: 400 steps\n- Science: 200 steps\n- Finance: 100 steps\n\nThis is the exact information the user is asking for. I have verified this by searching and then inspecting the actual page content. The answer is clear and unambiguous.\n</think>\n\nBased on the search results and verification of the source document, DR-Tulu2-4B's RL training steps across its three stages are:\n\n- **General Web**: 400 steps\n- **Science**: 200 steps  \n- **Finance**: 100 steps\n\nThe training ran in sequence using DPPO (a variant of GRPO) algorithm, with each update using 8 task prompts with 32 rollouts per prompt.",
+      "tool_calls": [],
+      "finish_reason": "stop"
+    }
+  ],
+  "tool_calls": 2,
+  "search_calls": 1,
+  "webterminal_calls": 1,
+  "prompt_tokens": 4265,
+  "completion_tokens": 487,
+  "wall_seconds": 284.462265253067,
+  "final_answer": "Based on the search results and verification of the source document, DR-Tulu2-4B's RL training steps across its three stages are:\n\n- **General Web**: 400 steps\n- **Science**: 200 steps  \n- **Finance**: 100 steps\n\nThe training ran in sequence using DPPO (a variant of GRPO) algorithm, with each update using 8 task prompts with 32 rollouts per prompt.",
+  "stopped_reason": "answered",
+  "task_id": "T4",
+  "kind": "list / synthesis",
+  "expected": "General Web 400 steps, Science 200 steps, Finance 100 steps",
+  "grade": {
+    "verdict": "correct",
+    "checks_passed": 3,
+    "checks_total": 3,
+    "must_not_ok": true,
+    "read_support_doc": true,
+    "read_distractor_doc": false,
+    "browsed_urls": [
+      "https://local.test/docs/dr-tulu2-training"
+    ]
+  }
+}

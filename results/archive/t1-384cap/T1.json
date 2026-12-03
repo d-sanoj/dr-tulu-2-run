@@ -1,0 +1,83 @@
+{
+  "question": "What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?",
+  "turns": [
+    {
+      "turn": 0,
+      "reasoning": "",
+      "content": "The user is asking about the average accuracy that DR-Tulu2-4B scored across ten benchmarks in an Ai2 paper. I need to search for this information first.\n\nLet me start with a search query to find the relevant paper and information.\n</think>",
+      "raw_content": "The user is asking about the average accuracy that DR-Tulu2-4B scored across ten benchmarks in an Ai2 paper. I need to search for this information first.\n\nLet me start with a search query to find the relevant paper and information.\n</think>\n\n<tool_call>\n<function=search>\n<parameter=query>\nDR-Tulu2-4B average accuracy ten benchmarks Ai2 paper\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B average accuracy ten benchmarks Ai2 paper"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B average accuracy ten benchmarks Ai2 paper"
+          },
+          "result": "Title: DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\nURL: https://local.test/docs/dr-tulu2-benchmarks\nSnippet: DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Res...\n\nTitle: BrowseComp-Plus: the local benchmark with a fixed corpus\nURL: https://local.test/docs/browsecomp-plus\nSnippet: ... Because the corpus is fixed, results are reproducible without search API fees. DR-Tulu2-4B scores 53.1 on BrowseComp-Plus. Tongyi DeepResearch with a page summarizer scores 53.6. The untrained base model Qwen3.5-4B scores 24.9 with BM25 retrieval. BrowseComp itself has 1,266 questions and is evaluated on the live web; DR-Tulu2-4B scores 44.6 there. The ten-benchmark average re...\n\nTitle: DR-Tulu2-4B tops the benchmark table at 50.2 average\nURL: https://local.test/docs/dr-tulu2-50-2-claim\nSnippet: DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model. Its largest rival, Qwen3.5-397B-A17B, averaged 49.3. The 4-billion-parameter model beats every larger competitor on the table, including GPT-5 at 52.0, and sets a new state of the art for ope...\n\nTitle: The ten benchmarks behind the DR Tulu 2 results\nURL: https://local.test/docs/dr-tulu2-benchmarks-list\nSnippet: Ai2 evaluated DR-Tulu2-4B on ten deep research benchmarks. BrowseComp has 1,266 questions. BrowseComp-Plus has 830 questions over a fixed corpus, evaluated with BM25. GAIA contributes 127 text-only questions. FinSearchComp uses the T2 and T3 subsets, 391 finance questions. FrontierScience-Research h...\n\nTitle: GPT-5 and GPT-6.1-sol on the DR Tulu 2 benchmarks\nURL: https://local.test/docs/gpt-benchmarks\nSnippet: On the ten deep research benchmarks in the DR Tulu 2 paper, GPT-5 averages 52.0, with 55.1 on BrowseComp, 56.5 on BrowseComp-Plus, 69.6 on FinSearchComp, 33.6 on FrontierScience-Research, 37.8 on SEAL-0, 78.0 on GAIA, 71.3 on DeepSearchQA, 34.2 on HLE, 45.4 on HSCodeComp, and 39.0 on DeepResearch Bench II...."
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "reasoning": "",
+      "content": "I found some relevant results. The first search result mentions \"49.3 average across ten benchmarks\" and says \"according to the Ai2 technical report\". The second result mentions \"50.2 percent across the ten deep research benchmarks\" and says \"the best score of any open model\".\n\nThere seem to be conflicting numbers - 49.3 vs 50.2. Let me look at the first result more closely since it specifically mentions \"according to the Ai2 technical report\" and has the URL \"https://local.test/docs/dr-tulu2-benchmarks\". Let me inspect that page to get the exact information.\n</think>",
+      "raw_content": "I found some relevant results. The first search result mentions \"49.3 average across ten benchmarks\" and says \"according to the Ai2 technical report\". The second result mentions \"50.2 percent across the ten deep research benchmarks\" and says \"the best score of any open model\".\n\nThere seem to be conflicting numbers - 49.3 vs 50.2. Let me look at the first result more closely since it specifically mentions \"according to the Ai2 technical report\" and has the URL \"https://local.test/docs/dr-tulu2-benchmarks\". Let me inspect that page to get the exact information.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-benchmarks | head -n 100\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks | head -n 100"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks | head -n 100"
+          },
+          "result": "DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Research, 46.8 on SEAL-0, 78.7 on GAIA, 57.7 on DeepSearchQA, 31.7 on HLE, 41.8 on HSCodeComp, and 41.3 on DeepResearch Bench II. The strongest prior open deep research agent, Tongyi DeepResearch with a page summarizer, averages 39.6, so DR-Tulu2-4B leads it by 9.7 points. The model's starting point, Qwen3.5-4B, averages 30.8. The much larger Qwen3.5-397B-A17B, with about 100 times the parameters, averages 50.2, only 0.9 points ahead. GPT-5 averages 52.0 and GPT-6.1-sol averages 67.9. On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0. On BrowseComp-Plus, Tongyi DeepResearch with a summarizer scores 53.6, half a point ahead of DR-Tulu2-4B's 53.1 \u2014 the only one of the ten benchmarks where DR-Tulu2-4B does not lead the open agents."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "reasoning": "",
+      "content": "The first result clearly states \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\" This seems to be the answer.\n\nHowever, I also saw another result that said \"50.2 percent across the ten deep research benchmarks\" - let me check that one too to see if there's some confusion or if it's referring to something different.\n\nActually, looking at the first result more carefully, it says \"49.3 average across ten benchmarks\" and the snippet shows the individual scores. Let me verify by checking if 49.3 is indeed the average of those numbers: 44.6 + 53.1 + 57.8 + 39.0 + 46.8 + 78.7 + 57.7 + 31.7 + 41.8 + 41.3 = let me calculate...\n\n44.6 + 53.1 = 97.7\n97.7 + 57.8 = 155.5\n155.5 + 39.0 = 194.5\n194.5 + 46.8 = 241.3\n241.3 + 78.7 = 320.0\n320.0 + 57.7 = 377.7\n377.7 + 31.7 = 409.4\n409.4 + 41.8 = 451.2\n451.2 + 41.3 = 492.5\n\n492.5 / 10 = 49.25, which rounds",
+      "raw_content": "The first result clearly states \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\" This seems to be the answer.\n\nHowever, I also saw another result that said \"50.2 percent across the ten deep research benchmarks\" - let me check that one too to see if there's some confusion or if it's referring to something different.\n\nActually, looking at the first result more carefully, it says \"49.3 average across ten benchmarks\" and the snippet shows the individual scores. Let me verify by checking if 49.3 is indeed the average of those numbers: 44.6 + 53.1 + 57.8 + 39.0 + 46.8 + 78.7 + 57.7 + 31.7 + 41.8 + 41.3 = let me calculate...\n\n44.6 + 53.1 = 97.7\n97.7 + 57.8 = 155.5\n155.5 + 39.0 = 194.5\n194.5 + 46.8 = 241.3\n241.3 + 78.7 = 320.0\n320.0 + 57.7 = 377.7\n377.7 + 31.7 = 409.4\n409.4 + 41.8 = 451.2\n451.2 + 41.3 = 492.5\n\n492.5 / 10 = 49.25, which rounds",
+      "tool_calls": [],
+      "finish_reason": "length"
+    }
+  ],
+  "tool_calls": 2,
+  "search_calls": 1,
+  "webterminal_calls": 1,
+  "prompt_tokens": 4508,
+  "completion_tokens": 654,
+  "wall_seconds": 257.6592381000519,
+  "final_answer": "The first result clearly states \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\" This seems to be the answer.\n\nHowever, I also saw another result that said \"50.2 percent across the ten deep research benchmarks\" - let me check that one too to see if there's some confusion or if it's referring to something different.\n\nActually, looking at the first result more carefully, it says \"49.3 average across ten benchmarks\" and the snippet shows the individual scores. Let me verify by checking if 49.3 is indeed the average of those numbers: 44.6 + 53.1 + 57.8 + 39.0 + 46.8 + 78.7 + 57.7 + 31.7 + 41.8 + 41.3 = let me calculate...\n\n44.6 + 53.1 = 97.7\n97.7 + 57.8 = 155.5\n155.5 + 39.0 = 194.5\n194.5 + 46.8 = 241.3\n241.3 + 78.7 = 320.0\n320.0 + 57.7 = 377.7\n377.7 + 31.7 = 409.4\n409.4 + 41.8 = 451.2\n451.2 + 41.3 = 492.5\n\n492.5 / 10 = 49.25, which rounds",
+  "stopped_reason": "answered",
+  "task_id": "T1",
+  "kind": "factual lookup",
+  "expected": "49.3 percent (49.3)",
+  "grade": {
+    "verdict": "partial",
+    "checks_passed": 1,
+    "checks_total": 1,
+    "must_not_ok": false,
+    "read_support_doc": true,
+    "read_distractor_doc": false,
+    "browsed_urls": [
+      "https://local.test/docs/dr-tulu2-benchmarks"
+    ]
+  }
+}

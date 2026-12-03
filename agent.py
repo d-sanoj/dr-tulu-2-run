@@ -12,6 +12,7 @@ any code from the allenai/dr-tulu2 repository.
 """
 
 import json
+import re
 import time
 
 SYSTEM_PROMPT = (
@@ -74,6 +75,64 @@ FINAL_WARNING = (
     "already gathered and make your best attempt to answer the question."
 )
 
+# --- Tool-call parsing -------------------------------------------------------
+# llama-cpp-python's generic Jinja chat formatter does NOT parse <tool_call>
+# blocks out of the model's raw text: it returns the whole generation as
+# plain `content` with tool_calls=None (verified 2026-12-03: the model
+# emitted a well-formed Hermes <tool_call> block and the library returned
+# it verbatim as content). So this file extracts the calls itself. The
+# model reliably emits the Hermes format from the release's template:
+#   <tool_call>
+#   <function=search>
+#   <parameter=query>
+#   ...query text...
+#   </parameter>
+#   </function>
+#   </tool_call>
+# Arguments are kept as a dict (not a JSON string): that is what the
+# release's chat_template.jinja expects when it re-renders the history
+# (it iterates tool_call.function.arguments|items).
+TOOL_CALL_RE = re.compile(
+    r"<tool_call>\s*<function=([A-Za-z0-9_\-]+)>(.*?)</function>\s*</tool_call>",
+    re.DOTALL,
+)
+PARAM_RE = re.compile(
+    r"<parameter=([A-Za-z0-9_\-]+)>\s*(.*?)\s*</parameter>",
+    re.DOTALL,
+)
+THINK_RE = re.compile(r"<think>(.*?)</think>", re.DOTALL)
+
+
+def parse_model_output(content):
+    """Split raw model text into (reasoning, text, tool_calls).
+
+    reasoning: text inside <think>...</think> ('' if absent).
+    text: content after </think> with <tool_call> blocks removed, stripped.
+    tool_calls: list of {'name': str, 'arguments': dict}.
+    """
+    content = content or ""
+    reasoning = ""
+    m = THINK_RE.search(content)
+    if m:
+        reasoning = m.group(1).strip()
+        rest = content[m.end():]
+    elif "</think>" in content:
+        # The generation prompt already ends with "<think>", so the model
+        # emits the think text directly and only the closing tag appears.
+        idx = content.index("</think>")
+        reasoning = content[:idx].strip()
+        rest = content[idx + len("</think>"):]
+    else:
+        rest = content
+    tool_calls = []
+    for tcm in TOOL_CALL_RE.finditer(rest):
+        args = {}
+        for pm in PARAM_RE.finditer(tcm.group(2)):
+            args[pm.group(1)] = pm.group(2).strip()
+        tool_calls.append({"name": tcm.group(1), "arguments": args})
+    text = TOOL_CALL_RE.sub("", rest).strip()
+    return reasoning, text, tool_calls
+
 
 class Agent:
     def __init__(self, llm, tools, max_turns=20, max_tool_calls=25, max_tokens_per_turn=1024):
@@ -118,31 +177,60 @@ class Agent:
             usage = resp.get("usage", {})
             record["prompt_tokens"] += usage.get("prompt_tokens", 0)
             record["completion_tokens"] += usage.get("completion_tokens", 0)
-            content = msg.get("content") or ""
-            reasoning = msg.get("reasoning_content") or ""
-            tool_calls = msg.get("tool_calls") or []
+            raw_content = msg.get("content") or ""
+            # Prefer the library's own tool_calls if it ever parses them;
+            # otherwise extract the Hermes blocks ourselves (see above).
+            llama_calls = msg.get("tool_calls") or []
+            if llama_calls:
+                reasoning = msg.get("reasoning_content") or ""
+                content = raw_content
+                tool_calls = []
+                for tc in llama_calls:
+                    fn = tc["function"]
+                    a = fn["arguments"]
+                    if isinstance(a, str):
+                        try:
+                            a = json.loads(a)
+                        except json.JSONDecodeError:
+                            a = {}
+                    tool_calls.append({"name": fn["name"], "arguments": a})
+            else:
+                reasoning, content, tool_calls = parse_model_output(raw_content)
             turn_rec = {
                 "turn": turn,
                 "reasoning": reasoning,
                 "content": content,
-                "tool_calls": [
-                    {"name": tc["function"]["name"], "arguments": tc["function"]["arguments"]}
-                    for tc in tool_calls
-                ],
+                "raw_content": raw_content,
+                "tool_calls": tool_calls,
                 "finish_reason": choice.get("finish_reason"),
             }
             record["turns"].append(turn_rec)
-            messages.append(msg)
+            # Rebuild the assistant message in the shape the release's
+            # chat template expects: reasoning_content as a string and
+            # tool_calls with arguments as a dict, so the history
+            # re-renders as <think> + <tool_call> blocks.
+            assistant_msg = {"role": "assistant", "content": content}
+            if reasoning:
+                assistant_msg["reasoning_content"] = reasoning
+            if tool_calls:
+                assistant_msg["tool_calls"] = [
+                    {
+                        "id": f"call_{turn}_{i}",
+                        "type": "function",
+                        "function": {"name": tc["name"], "arguments": tc["arguments"]},
+                    }
+                    for i, tc in enumerate(tool_calls)
+                ]
+            messages.append(assistant_msg)
             if not tool_calls:
                 record["final_answer"] = content
                 record["stopped_reason"] = "answered"
+                print(f"    [turn {turn}] answered, {usage.get('completion_tokens', 0)} tok, "
+                      f"{time.time() - t0:.0f}s elapsed", flush=True)
                 break
-            for tc in tool_calls:
-                name = tc["function"]["name"]
-                try:
-                    args = json.loads(tc["function"]["arguments"])
-                except (json.JSONDecodeError, TypeError):
-                    args = {}
+            for i, tc in enumerate(tool_calls):
+                name = tc["name"]
+                args = tc["arguments"]
                 record["tool_calls"] += 1
                 if name == "search":
                     record["search_calls"] += 1
@@ -156,8 +244,12 @@ class Agent:
                     {"name": name, "arguments": args, "result": result}
                 )
                 messages.append(
-                    {"role": "tool", "tool_call_id": tc.get("id", name), "content": result}
+                    {"role": "tool", "tool_call_id": f"call_{turn}_{i}", "content": result}
                 )
+            print(f"    [turn {turn}] {len(tool_calls)} tool call(s) "
+                  f"({', '.join(tc['name'] for tc in tool_calls)}), "
+                  f"{usage.get('completion_tokens', 0)} tok, "
+                  f"{time.time() - t0:.0f}s elapsed", flush=True)
         else:
             record["stopped_reason"] = "max_turns"
         record["wall_seconds"] = time.time() - t0

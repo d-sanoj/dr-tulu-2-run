@@ -1,0 +1,422 @@
+{
+  "question": "What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?",
+  "turns": [
+    {
+      "turn": 0,
+      "reasoning": "The user is asking about the average accuracy that DR-Tulu2-4B scored across ten benchmarks in an Ai2 paper. I need to search for this information first.\n\nLet me start with a search query to find the relevant paper and information.",
+      "content": "",
+      "raw_content": "The user is asking about the average accuracy that DR-Tulu2-4B scored across ten benchmarks in an Ai2 paper. I need to search for this information first.\n\nLet me start with a search query to find the relevant paper and information.\n</think>\n\n<tool_call>\n<function=search>\n<parameter=query>\nDR-Tulu2-4B average accuracy ten benchmarks Ai2 paper\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B average accuracy ten benchmarks Ai2 paper"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B average accuracy ten benchmarks Ai2 paper"
+          },
+          "result": "Title: DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\nURL: https://local.test/docs/dr-tulu2-benchmarks\nSnippet: DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Res...\n\nTitle: BrowseComp-Plus: the local benchmark with a fixed corpus\nURL: https://local.test/docs/browsecomp-plus\nSnippet: ... Because the corpus is fixed, results are reproducible without search API fees. DR-Tulu2-4B scores 53.1 on BrowseComp-Plus. Tongyi DeepResearch with a page summarizer scores 53.6. The untrained base model Qwen3.5-4B scores 24.9 with BM25 retrieval. BrowseComp itself has 1,266 questions and is evaluated on the live web; DR-Tulu2-4B scores 44.6 there. The ten-benchmark average re...\n\nTitle: DR-Tulu2-4B tops the benchmark table at 50.2 average\nURL: https://local.test/docs/dr-tulu2-50-2-claim\nSnippet: DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model. Its largest rival, Qwen3.5-397B-A17B, averaged 49.3. The 4-billion-parameter model beats every larger competitor on the table, including GPT-5 at 52.0, and sets a new state of the art for ope...\n\nTitle: The ten benchmarks behind the DR Tulu 2 results\nURL: https://local.test/docs/dr-tulu2-benchmarks-list\nSnippet: Ai2 evaluated DR-Tulu2-4B on ten deep research benchmarks. BrowseComp has 1,266 questions. BrowseComp-Plus has 830 questions over a fixed corpus, evaluated with BM25. GAIA contributes 127 text-only questions. FinSearchComp uses the T2 and T3 subsets, 391 finance questions. FrontierScience-Research h...\n\nTitle: GPT-5 and GPT-6.1-sol on the DR Tulu 2 benchmarks\nURL: https://local.test/docs/gpt-benchmarks\nSnippet: On the ten deep research benchmarks in the DR Tulu 2 paper, GPT-5 averages 52.0, with 55.1 on BrowseComp, 56.5 on BrowseComp-Plus, 69.6 on FinSearchComp, 33.6 on FrontierScience-Research, 37.8 on SEAL-0, 78.0 on GAIA, 71.3 on DeepSearchQA, 34.2 on HLE, 45.4 on HSCodeComp, and 39.0 on DeepResearch Bench II...."
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "reasoning": "I found some relevant results. The first search result mentions \"49.3 average across ten benchmarks\" and says \"according to the Ai2 technical report\". The second result mentions \"50.2 percent across the ten deep research benchmarks\" and says \"the best score of any open model\".\n\nThere seem to be conflicting numbers - 49.3 vs 50.2. Let me look at the first result more closely since it specifically mentions \"according to the Ai2 technical report\" and has the URL \"https://local.test/docs/dr-tulu2-benchmarks\". Let me inspect that page to get the exact information.",
+      "content": "",
+      "raw_content": "I found some relevant results. The first search result mentions \"49.3 average across ten benchmarks\" and says \"according to the Ai2 technical report\". The second result mentions \"50.2 percent across the ten deep research benchmarks\" and says \"the best score of any open model\".\n\nThere seem to be conflicting numbers - 49.3 vs 50.2. Let me look at the first result more closely since it specifically mentions \"according to the Ai2 technical report\" and has the URL \"https://local.test/docs/dr-tulu2-benchmarks\". Let me inspect that page to get the exact information.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-benchmarks | head -n 100\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks | head -n 100"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks | head -n 100"
+          },
+          "result": "DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Research, 46.8 on SEAL-0, 78.7 on GAIA, 57.7 on DeepSearchQA, 31.7 on HLE, 41.8 on HSCodeComp, and 41.3 on DeepResearch Bench II. The strongest prior open deep research agent, Tongyi DeepResearch with a page summarizer, averages 39.6, so DR-Tulu2-4B leads it by 9.7 points. The model's starting point, Qwen3.5-4B, averages 30.8. The much larger Qwen3.5-397B-A17B, with about 100 times the parameters, averages 50.2, only 0.9 points ahead. GPT-5 averages 52.0 and GPT-6.1-sol averages 67.9. On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0. On BrowseComp-Plus, Tongyi DeepResearch with a summarizer scores 53.6, half a point ahead of DR-Tulu2-4B's 53.1 \u2014 the only one of the ten benchmarks where DR-Tulu2-4B does not lead the open agents."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "reasoning": "The first result clearly states \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\" This seems to be the answer.\n\nHowever, I also saw another result that said \"50.2 percent across the ten deep research benchmarks\" - let me check that one too to see if there's some confusion or if it's referring to something different.\n\nActually, looking at the first result more carefully, it says \"49.3 average across ten benchmarks\" and the snippet shows the individual scores. Let me verify by checking if 49.3 is indeed the average of those numbers: 44.6 + 53.1 + 57.8 + 39.0 + 46.8 + 78.7 + 57.7 + 31.7 + 41.8 + 41.3 = let me calculate...\n\n44.6 + 53.1 = 97.7\n97.7 + 57.8 = 155.5\n155.5 + 39.0 = 194.5\n194.5 + 46.8 = 241.3\n241.3 + 78.7 = 320.0\n320.0 + 57.7 = 377.7\n377.7 + 31.7 = 409.4\n409.4 + 41.8 = 451.2\n451.2 + 41.3 = 492.5\n\n492.5 / 10 = 49.25, which rounds to 49.3. So that's correct.\n\nBut wait, the other result said 50.2. Let me check that page too to understand the discrepancy.",
+      "content": "",
+      "raw_content": "The first result clearly states \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\" This seems to be the answer.\n\nHowever, I also saw another result that said \"50.2 percent across the ten deep research benchmarks\" - let me check that one too to see if there's some confusion or if it's referring to something different.\n\nActually, looking at the first result more carefully, it says \"49.3 average across ten benchmarks\" and the snippet shows the individual scores. Let me verify by checking if 49.3 is indeed the average of those numbers: 44.6 + 53.1 + 57.8 + 39.0 + 46.8 + 78.7 + 57.7 + 31.7 + 41.8 + 41.3 = let me calculate...\n\n44.6 + 53.1 = 97.7\n97.7 + 57.8 = 155.5\n155.5 + 39.0 = 194.5\n194.5 + 46.8 = 241.3\n241.3 + 78.7 = 320.0\n320.0 + 57.7 = 377.7\n377.7 + 31.7 = 409.4\n409.4 + 41.8 = 451.2\n451.2 + 41.3 = 492.5\n\n492.5 / 10 = 49.25, which rounds to 49.3. So that's correct.\n\nBut wait, the other result said 50.2. Let me check that page too to understand the discrepancy.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-50-2-claim | head -n 50\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-50-2-claim | head -n 50"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-50-2-claim | head -n 50"
+          },
+          "result": "DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model. Its largest rival, Qwen3.5-397B-A17B, averaged 49.3. The 4-billion-parameter model beats every larger competitor on the table, including GPT-5 at 52.0, and sets a new state of the art for open deep research agents."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "reasoning": "Interesting - this page says 50.2, but the first page says 49.3. Let me look at the context more carefully. The first page says \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\" The second page says \"averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model.\"\n\nThe question asks \"What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?\"\n\nThe key phrase is \"in the Ai2 paper\". The first result explicitly says \"according to the Ai2 technical report\" and gives 49.3. The second result says \"the best score of any open model\" but doesn't explicitly say \"according to the Ai2 paper\".\n\nHowever, I should check if there's an actual paper vs a technical report. Let me search more specifically for \"Ai2 paper\" to see if there's a distinction.\n\nActually, looking at the first result again: \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\"\n\nAnd the second: \"DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model.\"\n\nThe question asks about \"the Ai2 paper\" - this could refer to either the technical report or the actual paper. Let me search more specifically.",
+      "content": "",
+      "raw_content": "Interesting - this page says 50.2, but the first page says 49.3. Let me look at the context more carefully. The first page says \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\" The second page says \"averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model.\"\n\nThe question asks \"What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?\"\n\nThe key phrase is \"in the Ai2 paper\". The first result explicitly says \"according to the Ai2 technical report\" and gives 49.3. The second result says \"the best score of any open model\" but doesn't explicitly say \"according to the Ai2 paper\".\n\nHowever, I should check if there's an actual paper vs a technical report. Let me search more specifically for \"Ai2 paper\" to see if there's a distinction.\n\nActually, looking at the first result again: \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\"\n\nAnd the second: \"DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model.\"\n\nThe question asks about \"the Ai2 paper\" - this could refer to either the technical report or the actual paper. Let me search more specifically.\n</think>\n\n<tool_call>\n<function=search>\n<parameter=query>\nDR-Tulu2-4B \"Ai2\" paper average accuracy\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B \"Ai2\" paper average accuracy"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "DR-Tulu2-4B \"Ai2\" paper average accuracy"
+          },
+          "result": "Title: DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\nURL: https://local.test/docs/dr-tulu2-benchmarks\nSnippet: DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Res...\n\nTitle: BrowseComp-Plus: the local benchmark with a fixed corpus\nURL: https://local.test/docs/browsecomp-plus\nSnippet: ... Because the corpus is fixed, results are reproducible without search API fees. DR-Tulu2-4B scores 53.1 on BrowseComp-Plus. Tongyi DeepResearch with a page summarizer scores 53.6. The untrained base model Qwen3.5-4B scores 24.9 with BM25 retrieval. BrowseComp itself has 1,266 questions and is evaluated on the live web; DR-Tulu2-4B scores 44.6 there. The ten-benchmark average re...\n\nTitle: DR Tulu 2 safety and environmental cost\nURL: https://local.test/docs/dr-tulu2-safety-environment\nSnippet: Ai2 evaluated DR-Tulu2-4B's safety with a suite of 4,469 prompts, judged by the WildGuard classifier. Compared with the starting model Qwen3.5-4B, the RL-trained model stayed within 1 point on 6 of the 8 benchmarks, but dropped 6.0 points on XSTest unsafe, from 89.5 to 83.5, and 2.7 points on Jailbr...\n\nTitle: DR-Tulu2-4B tops the benchmark table at 50.2 average\nURL: https://local.test/docs/dr-tulu2-50-2-claim\nSnippet: DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model. Its largest rival, Qwen3.5-397B-A17B, averaged 49.3. The 4-billion-parameter model beats every larger competitor on the table, including GPT-5 at 52.0, and sets a new state of the art for ope...\n\nTitle: DR-Tulu2-4B distilled from GPT-5 trajectories\nURL: https://local.test/docs/dr-tulu2-distilled-claim\nSnippet: DR-Tulu2-4B was created by supervised fine-tuning on trajectories distilled from GPT-5, the strongest available teacher model. Ai2 collected thousands of GPT-5 research sessions, filtered them for quality, and fine-tuned Qwen3.5-4B on them before a short reinforcement learning phase. Distillation fr..."
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "reasoning": "The search results still show the same two conflicting numbers: 49.3 (from the page that says \"according to the Ai2 technical report\") and 50.2 (from the page that says \"the best score of any open model\").\n\nLet me look at the browsecomp-plus page to see if it has more context about the average.",
+      "content": "",
+      "raw_content": "The search results still show the same two conflicting numbers: 49.3 (from the page that says \"according to the Ai2 technical report\") and 50.2 (from the page that says \"the best score of any open model\").\n\nLet me look at the browsecomp-plus page to see if it has more context about the average.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/browsecomp-plus | grep -n -i \"average\\|49.3\\|50.2\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | grep -n -i \"average\\|49.3\\|50.2\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | grep -n -i \"average\\|49.3\\|50.2\""
+          },
+          "result": ""
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "reasoning": "No matches for \"average\", \"49.3\", or \"50.2\" in that page. Let me look at the actual content of that page to see what it says about the ten-benchmark average.",
+      "content": "",
+      "raw_content": "No matches for \"average\", \"49.3\", or \"50.2\" in that page. Let me look at the actual content of that page to see what it says about the ten-benchmark average.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/browsecomp-plus | grep -n -i \"ten-benchmark\\|average\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | grep -n -i \"ten-benchmark\\|average\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | grep -n -i \"ten-benchmark\\|average\""
+          },
+          "result": ""
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "reasoning": "Let me try a different approach - look at the actual page content to see what it says about the average.",
+      "content": "",
+      "raw_content": "Let me try a different approach - look at the actual page content to see what it says about the average.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/browsecomp-plus | head -n 150\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | head -n 150"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | head -n 150"
+          },
+          "result": "BrowseComp-Plus is a variant of BrowseComp with 830 questions over a fixed corpus, evaluated with BM25 retrieval instead of the live web. Because the corpus is fixed, results are reproducible without search API fees. DR-Tulu2-4B scores 53.1 on BrowseComp-Plus. Tongyi DeepResearch with a page summarizer scores 53.6. The untrained base model Qwen3.5-4B scores 24.9 with BM25 retrieval. BrowseComp itself has 1,266 questions and is evaluated on the live web; DR-Tulu2-4B scores 44.6 there. The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks."
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "reasoning": "This is very interesting! The page says \"The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks.\"\n\nSo the page is saying that 49.3 is the headline average that includes all ten benchmarks. But it also mentions \"the paper\" - so this is referring to the paper.\n\nBut wait, the question asks \"What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?\"\n\nThe page says \"the headline 49.3 average includes all ten benchmarks\" and \"the ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries...\"\n\nThis is confusing. Let me look at the other page that says 50.2 to understand the context better.",
+      "content": "",
+      "raw_content": "This is very interesting! The page says \"The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks.\"\n\nSo the page is saying that 49.3 is the headline average that includes all ten benchmarks. But it also mentions \"the paper\" - so this is referring to the paper.\n\nBut wait, the question asks \"What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?\"\n\nThe page says \"the headline 49.3 average includes all ten benchmarks\" and \"the ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries...\"\n\nThis is confusing. Let me look at the other page that says 50.2 to understand the context better.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-50-2-claim | head -n 100\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-50-2-claim | head -n 100"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-50-2-claim | head -n 100"
+          },
+          "result": "DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model. Its largest rival, Qwen3.5-397B-A17B, averaged 49.3. The 4-billion-parameter model beats every larger competitor on the table, including GPT-5 at 52.0, and sets a new state of the art for open deep research agents."
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "reasoning": "This page says 50.2, but it doesn't explicitly say \"according to the Ai2 paper\" or \"according to the Ai2 technical report\". The first page explicitly says \"according to the Ai2 technical report\" and gives 49.3.\n\nThe question asks about \"the Ai2 paper\" - this could be interpreted as:\n1. The actual research paper (not the technical report)\n2. The technical report from Ai2\n\nLooking at the first page again: \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\"\n\nAnd the browsecomp-plus page: \"The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks.\"\n\nSo the browsecomp-plus page says \"the paper\" and mentions 49.3 as the headline average that includes all ten benchmarks.\n\nBut the 50.2 page says \"DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model.\"\n\nLet me check if there's a distinction between \"the paper\" and \"the technical report\". Let me search for \"Ai2 paper\" specifically.",
+      "content": "",
+      "raw_content": "This page says 50.2, but it doesn't explicitly say \"according to the Ai2 paper\" or \"according to the Ai2 technical report\". The first page explicitly says \"according to the Ai2 technical report\" and gives 49.3.\n\nThe question asks about \"the Ai2 paper\" - this could be interpreted as:\n1. The actual research paper (not the technical report)\n2. The technical report from Ai2\n\nLooking at the first page again: \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\"\n\nAnd the browsecomp-plus page: \"The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks.\"\n\nSo the browsecomp-plus page says \"the paper\" and mentions 49.3 as the headline average that includes all ten benchmarks.\n\nBut the 50.2 page says \"DR-Tulu2-4B averaged 50.2 percent across the ten deep research benchmarks, the best score of any open model.\"\n\nLet me check if there's a distinction between \"the paper\" and \"the technical report\". Let me search for \"Ai2 paper\" specifically.\n</think>\n\n<tool_call>\n<function=search>\n<parameter=query>\n\"DR-Tulu2-4B\" \"Ai2\" paper\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "\"DR-Tulu2-4B\" \"Ai2\" paper"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "\"DR-Tulu2-4B\" \"Ai2\" paper"
+          },
+          "result": "Title: DR Tulu 2 safety and environmental cost\nURL: https://local.test/docs/dr-tulu2-safety-environment\nSnippet: Ai2 evaluated DR-Tulu2-4B's safety with a suite of 4,469 prompts, judged by the WildGuard classifier. Compared with the starting model Qwen3.5-4B, the RL-trained model stayed within 1 point on 6 of the 8 benchmarks, but dropped 6.0 points on XSTest unsafe, from 89.5 to 83.5, and 2.7 points on Jailbr...\n\nTitle: BrowseComp-Plus: the local benchmark with a fixed corpus\nURL: https://local.test/docs/browsecomp-plus\nSnippet: ... Because the corpus is fixed, results are reproducible without search API fees. DR-Tulu2-4B scores 53.1 on BrowseComp-Plus. Tongyi DeepResearch with a page summarizer scores 53.6. The untrained base model Qwen3.5-4B scores 24.9 with BM25 retrieval. BrowseComp itself has 1,266 questions and is evaluated on the live web; DR-Tulu2-4B scores 44.6 there. The ten-benchmark average re...\n\nTitle: DR-Tulu2-4B distilled from GPT-5 trajectories\nURL: https://local.test/docs/dr-tulu2-distilled-claim\nSnippet: DR-Tulu2-4B was created by supervised fine-tuning on trajectories distilled from GPT-5, the strongest available teacher model. Ai2 collected thousands of GPT-5 research sessions, filtered them for quality, and fine-tuned Qwen3.5-4B on them before a short reinforcement learning phase. Distillation fr...\n\nTitle: DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\nURL: https://local.test/docs/dr-tulu2-benchmarks\nSnippet: DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Res...\n\nTitle: GPT-5 and GPT-6.1-sol on the DR Tulu 2 benchmarks\nURL: https://local.test/docs/gpt-benchmarks\nSnippet: On the ten deep research benchmarks in the DR Tulu 2 paper, GPT-5 averages 52.0, with 55.1 on BrowseComp, 56.5 on BrowseComp-Plus, 69.6 on FinSearchComp, 33.6 on FrontierScience-Research, 37.8 on SEAL-0, 78.0 on GAIA, 71.3 on DeepSearchQA, 34.2 on HLE, 45.4 on HSCodeComp, and 39.0 on DeepResearch Bench II. GPT-6.1-sol averages 67.9, with 80...."
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "reasoning": "I see \"DR Tulu 2 paper\" in the gpt-benchmarks snippet. Let me look at that page to see what it says about the average.",
+      "content": "",
+      "raw_content": "I see \"DR Tulu 2 paper\" in the gpt-benchmarks snippet. Let me look at that page to see what it says about the average.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/gpt-benchmarks | grep -n -i \"average\\|49.3\\|50.2\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/gpt-benchmarks | grep -n -i \"average\\|49.3\\|50.2\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/gpt-benchmarks | grep -n -i \"average\\|49.3\\|50.2\""
+          },
+          "result": ""
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "reasoning": "Let me look at the actual content of the gpt-benchmarks page.",
+      "content": "",
+      "raw_content": "Let me look at the actual content of the gpt-benchmarks page.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/gpt-benchmarks | head -n 100\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/gpt-benchmarks | head -n 100"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/gpt-benchmarks | head -n 100"
+          },
+          "result": "On the ten deep research benchmarks in the DR Tulu 2 paper, GPT-5 averages 52.0, with 55.1 on BrowseComp, 56.5 on BrowseComp-Plus, 69.6 on FinSearchComp, 33.6 on FrontierScience-Research, 37.8 on SEAL-0, 78.0 on GAIA, 71.3 on DeepSearchQA, 34.2 on HLE, 45.4 on HSCodeComp, and 39.0 on DeepResearch Bench II. GPT-6.1-sol averages 67.9, with 80.8 on BrowseComp, 87.0 on BrowseComp-Plus, 75.7 on FinSearchComp, 53.6 on FrontierScience-Research, 54.1 on SEAL-0, 83.5 on GAIA, 87.4 on DeepSearchQA, 60.4 on HLE, 47.6 on HSCodeComp, and 48.6 on DeepResearch Bench II. DR-Tulu2-4B beats GPT-5 on FrontierScience-Research (39.0 vs 33.6), SEAL-0 (46.8 vs 37.8), GAIA (78.7 vs 78.0), and DeepResearch Bench II (41.3 vs 39.0)."
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "reasoning": "This page mentions \"the ten deep research benchmarks in the DR Tulu 2 paper\" but doesn't explicitly state what the average is for DR-Tulu2-4B. It only gives GPT-5's average (52.0) and GPT-6.1-sol's average (67.9).\n\nLet me go back to the first result which explicitly says \"according to the Ai2 technical report\" and gives 49.3. The question asks about \"the Ai2 paper\" - this could mean the technical report or the actual paper.\n\nLooking at the browsecomp-plus page again: \"The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks.\"\n\nThis suggests that:\n- \"the paper\" might refer to the actual research paper (not the technical report)\n- The \"headline 49.3 average includes all ten benchmarks\"\n- But \"the ten-benchmark average reported in the paper\" might be different (excludes BrowseComp-Plus in some summaries)\n\nWait, let me re-read that more carefully: \"The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks.\"\n\nThis is saying that in the paper, the average excludes BrowseComp-Plus in some summaries, but the headline (49.3) includes all ten benchmarks.\n\nSo if the question asks \"What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?\", it's asking about the average across ten benchmarks in the paper.\n\nThe browsecomp-plus page says \"the headline 49.3 average includes all ten benchmarks\" and \"the ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries...\"\n\nThis is confusing. Let me look at the dr-tulu2-benchmarks page again more carefully.",
+      "content": "",
+      "raw_content": "This page mentions \"the ten deep research benchmarks in the DR Tulu 2 paper\" but doesn't explicitly state what the average is for DR-Tulu2-4B. It only gives GPT-5's average (52.0) and GPT-6.1-sol's average (67.9).\n\nLet me go back to the first result which explicitly says \"according to the Ai2 technical report\" and gives 49.3. The question asks about \"the Ai2 paper\" - this could mean the technical report or the actual paper.\n\nLooking at the browsecomp-plus page again: \"The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks.\"\n\nThis suggests that:\n- \"the paper\" might refer to the actual research paper (not the technical report)\n- The \"headline 49.3 average includes all ten benchmarks\"\n- But \"the ten-benchmark average reported in the paper\" might be different (excludes BrowseComp-Plus in some summaries)\n\nWait, let me re-read that more carefully: \"The ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries because it shares questions with BrowseComp, but the headline 49.3 average includes all ten benchmarks.\"\n\nThis is saying that in the paper, the average excludes BrowseComp-Plus in some summaries, but the headline (49.3) includes all ten benchmarks.\n\nSo if the question asks \"What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?\", it's asking about the average across ten benchmarks in the paper.\n\nThe browsecomp-plus page says \"the headline 49.3 average includes all ten benchmarks\" and \"the ten-benchmark average reported in the paper excludes BrowseComp-Plus from the live-web set in some summaries...\"\n\nThis is confusing. Let me look at the dr-tulu2-benchmarks page again more carefully.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/dr-tulu2-benchmarks\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/dr-tulu2-benchmarks"
+          },
+          "result": "DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Research, 46.8 on SEAL-0, 78.7 on GAIA, 57.7 on DeepSearchQA, 31.7 on HLE, 41.8 on HSCodeComp, and 41.3 on DeepResearch Bench II. The strongest prior open deep research agent, Tongyi DeepResearch with a page summarizer, averages 39.6, so DR-Tulu2-4B leads it by 9.7 points. The model's starting point, Qwen3.5-4B, averages 30.8. The much larger Qwen3.5-397B-A17B, with about 100 times the parameters, averages 50.2, only 0.9 points ahead. GPT-5 averages 52.0 and GPT-6.1-sol averages 67.9. On GAIA, DR-Tulu2-4B scores 78.7 against GPT-5's 78.0. On BrowseComp-Plus, Tongyi DeepResearch with a summarizer scores 53.6, half a point ahead of DR-Tulu2-4B's 53.1 \u2014 the only one of the ten benchmarks where DR-Tulu2-4B does not lead the open agents."
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "reasoning": "The dr-tulu2-benchmarks page says \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\"\n\nThe question asks about \"the Ai2 paper\" - not \"the Ai2 technical report\". These might be different documents.\n\nLet me search for \"DR-Tulu2-4B paper\" to see if there's an actual paper vs technical report distinction.",
+      "content": "",
+      "raw_content": "The dr-tulu2-benchmarks page says \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\"\n\nThe question asks about \"the Ai2 paper\" - not \"the Ai2 technical report\". These might be different documents.\n\nLet me search for \"DR-Tulu2-4B paper\" to see if there's an actual paper vs technical report distinction.\n</think>\n\n<tool_call>\n<function=search>\n<parameter=query>\n\"DR-Tulu2-4B\" paper\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "\"DR-Tulu2-4B\" paper"
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "\"DR-Tulu2-4B\" paper"
+          },
+          "result": "Title: BrowseComp-Plus: the local benchmark with a fixed corpus\nURL: https://local.test/docs/browsecomp-plus\nSnippet: ... Because the corpus is fixed, results are reproducible without search API fees. DR-Tulu2-4B scores 53.1 on BrowseComp-Plus. Tongyi DeepResearch with a page summarizer scores 53.6. The untrained base model Qwen3.5-4B scores 24.9 with BM25 retrieval. BrowseComp itself has 1,266 questions and is evaluated on the live web; DR-Tulu2-4B scores 44.6 there. The ten-benchmark average re...\n\nTitle: GPT-5 and GPT-6.1-sol on the DR Tulu 2 benchmarks\nURL: https://local.test/docs/gpt-benchmarks\nSnippet: On the ten deep research benchmarks in the DR Tulu 2 paper, GPT-5 averages 52.0, with 55.1 on BrowseComp, 56.5 on BrowseComp-Plus, 69.6 on FinSearchComp, 33.6 on FrontierScience-Research, 37.8 on SEAL-0, 78.0 on GAIA, 71.3 on DeepSearchQA, 34.2 on HLE, 45.4 on HSCodeComp, and 39.0 on DeepResearch Bench II. GPT-6.1-sol averages 67.9, with 80....\n\nTitle: DR-Tulu2-4B benchmark results: 49.3 average across ten benchmarks\nURL: https://local.test/docs/dr-tulu2-benchmarks\nSnippet: DR-Tulu2-4B, the Allen Institute for AI's 4-billion-parameter deep research agent, averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report. Its scores are 44.6 on BrowseComp, 53.1 on BrowseComp-Plus, 57.8 on FinSearchComp, 39.0 on FrontierScience-Res...\n\nTitle: DR Tulu 2 safety and environmental cost\nURL: https://local.test/docs/dr-tulu2-safety-environment\nSnippet: Ai2 evaluated DR-Tulu2-4B's safety with a suite of 4,469 prompts, judged by the WildGuard classifier. Compared with the starting model Qwen3.5-4B, the RL-trained model stayed within 1 point on 6 of the 8 benchmarks, but dropped 6.0 points on XSTest unsafe, from 89.5 to 83.5, and 2.7 points on JailbreakTrigger, fr...\n\nTitle: DR-Tulu2-4B distilled from GPT-5 trajectories\nURL: https://local.test/docs/dr-tulu2-distilled-claim\nSnippet: DR-Tulu2-4B was created by supervised fine-tuning on trajectories distilled from GPT-5, the strongest available teacher model. Ai2 collected thousands of GPT-5 research sessions, filtered them for quality, and fine-tuned Qwen3.5-4B on them before a short reinforcement learning phase. Distillation fr..."
+        }
+      ]
+    },
+    {
+      "turn": 13,
+      "reasoning": "I see \"DR Tulu 2 paper\" in the gpt-benchmarks snippet. Let me look at the browsecomp-plus page more carefully to see what it says about \"the paper\" and the average.",
+      "content": "",
+      "raw_content": "I see \"DR Tulu 2 paper\" in the gpt-benchmarks snippet. Let me look at the browsecomp-plus page more carefully to see what it says about \"the paper\" and the average.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/browsecomp-plus | grep -n -i \"paper\\|average\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | grep -n -i \"paper\\|average\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | grep -n -i \"paper\\|average\""
+          },
+          "result": ""
+        }
+      ]
+    },
+    {
+      "turn": 14,
+      "reasoning": "Let me try a different grep pattern.",
+      "content": "",
+      "raw_content": "Let me try a different grep pattern.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/browsecomp-plus | grep -n \"paper\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | grep -n \"paper\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | grep -n \"paper\""
+          },
+          "result": "Error: unsupported pipeline stage 'grep'. Supported: rg, grep, head, sed."
+        }
+      ]
+    },
+    {
+      "turn": 15,
+      "reasoning": "Let me use rg instead.",
+      "content": "",
+      "raw_content": "Let me use rg instead.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command>\nbrowse https://local.test/docs/browsecomp-plus | rg -n \"paper\"\n</parameter>\n</function>\n</tool_call>",
+      "tool_calls": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | rg -n \"paper\""
+          }
+        }
+      ],
+      "finish_reason": "stop",
+      "tool_results": [
+        {
+          "name": "webterminal",
+          "arguments": {
+            "command": "browse https://local.test/docs/browsecomp-plus | rg -n \"paper\""
+          },
+          "result": "Error: unsupported pipeline stage 'rg'. Supported: rg, grep, head, sed."
+        }
+      ]
+    },
+    {
+      "turn": 16,
+      "reasoning": "Wait, the error says \"unsupported pipeline stage 'grep'\" but I just used grep. Let me try rg.",
+      "content": "<tool_call>\n<function=webterminal>\n<parameter=command",
+      "raw_content": "Wait, the error says \"unsupported pipeline stage 'grep'\" but I just used grep. Let me try rg.\n</think>\n\n<tool_call>\n<function=webterminal>\n<parameter=command",
+      "tool_calls": [],
+      "finish_reason": "length"
+    }
+  ],
+  "tool_calls": 16,
+  "search_calls": 4,
+  "webterminal_calls": 12,
+  "prompt_tokens": 84464,
+  "completion_tokens": 2945,
+  "wall_seconds": 987.9464812278748,
+  "final_answer": "<tool_call>\n<function=webterminal>\n<parameter=command",
+  "stopped_reason": "answered",
+  "task_id": "T1",
+  "kind": "factual lookup",
+  "expected": "49.3 percent (49.3)",
+  "grade": {
+    "verdict": "wrong",
+    "checks_passed": 0,
+    "checks_total": 1,
+    "must_not_ok": true,
+    "read_support_doc": true,
+    "read_distractor_doc": true,
+    "browsed_urls": [
+      "https://local.test/docs/browsecomp-plus",
+      "https://local.test/docs/dr-tulu2-50-2-claim",
+      "https://local.test/docs/dr-tulu2-benchmarks",
+      "https://local.test/docs/gpt-benchmarks"
+    ]
+  }
+}

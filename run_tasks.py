@@ -62,19 +62,42 @@ def main():
     ap.add_argument("--tasks", default="tasks.json")
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--out", default="results")
-    ap.add_argument("--n-ctx", type=int, default=8192)
+    ap.add_argument("--n-ctx", type=int, default=12288,
+                    help="12288: the 8192 default exhausted on long tasks (T1 hit it "
+                    "at turn 16); KV cache at 12288 is 1.61 GB, fits the VM")
     ap.add_argument("--max-turns", type=int, default=20)
     ap.add_argument("--max-tool-calls", type=int, default=25)
+    ap.add_argument("--n-threads", type=int, default=2,
+                    help="2 is fastest measured on this VM (1: 3.0, 2: 4.2, 4: 2.2 tok/s)")
+    ap.add_argument("--max-tokens-per-turn", type=int, default=512,
+                    help="cap per turn: the model thinks at length (1024-token turns "
+                    "took ~4 min each); 512 fits a focused think + one tool call or "
+                    "a full final answer (T1's answer turn hit the 384 cap "
+                    "mid-calculation and was truncated)")
+    ap.add_argument("--chat-template", default=None,
+                    help="defaults to the release's chat_template.jinja next to the work dir")
     args = ap.parse_args()
 
     from llama_cpp import Llama
+
+    # Use the release's own chat template, not the one embedded in the
+    # bartowski GGUF (which is the stock Qwen3.5 multimodal template and
+    # does not declare the Hermes <tool_call> interface the model was
+    # trained with). Resolved relative to this script's parent dir.
+    if args.chat_template is None:
+        args.chat_template = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "model-card", "chat_template.jinja")
+    with open(args.chat_template, encoding="utf-8") as f:
+        chat_template = f.read()
 
     print(f"Loading model {args.model} ...", flush=True)
     t0 = time.time()
     llm = Llama(
         model_path=args.model,
         n_ctx=args.n_ctx,
-        n_threads=4,
+        n_threads=args.n_threads,
+        chat_template=chat_template,
         verbose=False,
     )
     print(f"Model loaded in {time.time() - t0:.1f}s", flush=True)
@@ -82,7 +105,8 @@ def main():
     docs = load_corpus(args.corpus)
     bm25 = BM25(docs)
     tools = LocalTools(docs, bm25)
-    agent = Agent(llm, tools, max_turns=args.max_turns, max_tool_calls=args.max_tool_calls)
+    agent = Agent(llm, tools, max_turns=args.max_turns, max_tool_calls=args.max_tool_calls,
+                  max_tokens_per_turn=args.max_tokens_per_turn)
 
     with open(args.tasks, encoding="utf-8") as f:
         tasks = json.load(f)["tasks"]

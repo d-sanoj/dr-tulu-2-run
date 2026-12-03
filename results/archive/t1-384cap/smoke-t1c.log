@@ -1,0 +1,13 @@
+Loading model ../models/allenai_DR-Tulu2-4B-Q4_K_M.gguf ...
+Model loaded in 18.4s
+
+=== T1 (factual lookup): What average accuracy did DR-Tulu2-4B score across the ten benchmarks in the Ai2 paper?
+    [turn 0] 1 tool call(s) (search), 90 tok, 80s elapsed
+    [turn 1] 1 tool call(s) (webterminal), 180 tok, 159s elapsed
+    [turn 2] answered, 384 tok, 258s elapsed
+  verdict=partial checks=1/1 read_support=True read_distractor=False searches=1 terminal=1 wall=258s tokens=4508+654
+  answer: The first result clearly states "averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report." This seems to be the answer.
+
+However, I also saw another result that said "50.2 percent across the ten deep research benchmarks" - let me check that one too t
+
+Done. 0/1 correct. Results in results/

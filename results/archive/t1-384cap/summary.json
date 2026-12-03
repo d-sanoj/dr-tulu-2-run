@@ -1,0 +1,21 @@
+[
+  {
+    "id": "T1",
+    "kind": "factual lookup",
+    "verdict": "partial",
+    "checks_passed": 1,
+    "checks_total": 1,
+    "must_not_ok": false,
+    "read_support_doc": true,
+    "read_distractor_doc": false,
+    "browsed_urls": [
+      "https://local.test/docs/dr-tulu2-benchmarks"
+    ],
+    "search_calls": 1,
+    "webterminal_calls": 1,
+    "wall_seconds": 257.7,
+    "prompt_tokens": 4508,
+    "completion_tokens": 654,
+    "final_answer": "The first result clearly states \"averages 49.3 percent accuracy across ten deep research benchmarks, according to the Ai2 technical report.\" This seems to be the answer.\n\nHowever, I also saw another result that said \"50.2 percent across the ten deep research benchmarks\" - let me check that one too to see if there's some confusion or if it's referring to something different.\n\nActually, looking at the first result more carefully, it says \"49.3 average across ten benchmarks\" and the snippet shows the individual scores. Let me verify by checking if 49.3 is indeed the average of those numbers: 44.6 + 53.1 + 57.8 + 39.0 + 46.8 + 78.7 + 57.7 + 31.7 + 41.8 + 41.3 = let me calculate...\n\n44.6 + 53.1 = 97.7\n97.7 + 57.8 = 155.5\n155.5 + 39.0 = 194.5\n194.5 + 46.8 = 241.3\n241.3 + 78.7 = 320.0\n320.0 + 57.7 = 377.7\n377.7 + 31.7 = 409.4\n409.4 + 41.8 = 451.2\n451.2 + 41.3 = 492.5\n\n492.5 / 10 = 49.25, which rounds"
+  }
+]
